@@ -468,7 +468,7 @@ body.modal-abierto{overflow:hidden}
   <form class="hoja" id="fVisita" role="dialog" aria-modal="true" aria-labelledby="vT" novalidate>
     <button class="x" type="button" aria-label="Cerrar" data-cerrar>×</button>
     <h3 id="vT">Vení a <em>verlo</em></h3>
-    <div><label for="vNom">Tu nombre</label><input id="vNom" type="text" name="nombre" autocomplete="given-name" required></div>
+    <div><label for="vNom">Tu nombre</label><input id="vNom" type="text" name="nombre" autocomplete="given-name" maxlength="40" required></div>
     <fieldset><legend>¿Cuándo te queda mejor?</legend><div class="ops"><label><input type="radio" name="dia" value="en la semana" checked><span>En la semana</span></label><label><input type="radio" name="dia" value="el sábado"><span>Sábado</span></label><label><input type="radio" name="dia" value="el domingo"><span>Domingo</span></label></div></fieldset>
     <fieldset><legend>¿A qué hora?</legend><div class="ops"><label><input type="radio" name="hora" value="a la mañana" checked><span>A la mañana</span></label><label><input type="radio" name="hora" value="a la tarde"><span>A la tarde</span></label></div></fieldset>
     <p class="nota" id="vNota">Te mostramos el lugar y cuál sería tu terreno. Confirmamos día y hora por WhatsApp.</p>
@@ -590,7 +590,7 @@ d.addEventListener('click',function(e){if(e.target.closest('[data-visita]')){e.p
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&velo.classList.contains('abierto'))cerrarV()});
 fV.addEventListener('submit',function(e){e.preventDefault();var n=fV.nombre.value.trim();if(!n){fV.nombre.focus();return}
   var dia=fV.dia.value,hora=fV.hora.value,txt='Hola Solterra, soy '+n+'. Quiero agendar una visita a Solterra III '+dia+', '+hora+'.'+(sel?' Me interesa el terreno '+sel+'.':'');
-  try{var v=JSON.parse(localStorage.getItem('solterra.visitas')||'[]');v.unshift({nombre:n,dia:dia,hora:hora,terreno:sel||'',fecha:new Date().toISOString()});localStorage.setItem('solterra.visitas',JSON.stringify(v.slice(0,50)))}catch(err){}
+  try{var v=JSON.parse(localStorage.getItem('solterra.visitas')||'[]');v.unshift({nombre:n,dia:dia,hora:hora,terreno:sel||'',fecha:new Date().toISOString()});localStorage.setItem('solterra.visitas',JSON.stringify(v.slice(0,50)))}catch(err){}cerrar();
   window.open('https://wa.me/5491167501932?text='+encodeURIComponent(txt),'_blank','noopener');cerrarV();var ok=d.getElementById('avisoOk');ok.classList.add('ver');setTimeout(function(){ok.classList.remove('ver')},4200)});
 // ---------- mapa (se carga al acercarse) ----------
 var mapaEl=d.getElementById('mapa'),mapaListo=false;
