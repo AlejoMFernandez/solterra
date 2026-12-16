@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{background:var(--pizarra);color:#fff;padding:18px clamp(18px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 header img{width:170px;height:auto;display:block}
 header a{color:#fff;font-weight:700;font-size:15px;padding:10px 0;display:inline-block}
+main>*,section>*{min-width:0}
 main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(18px,4vw,48px) 80px;display:grid;gap:28px}
 .aviso{background:#fff;border:2px dashed var(--oliva);border-radius:16px;padding:14px 18px;font-size:14.5px;font-weight:700;color:#3F4D23}
 h1{margin:0;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}h1 em{color:var(--oliva)}
@@ -37,7 +38,7 @@ h2{margin:0 0 14px;font-size:22px;font-weight:800}
 .ley{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:700}
 .ley i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:6px;border:2px solid #C9C2AE;background:var(--crema)}
 .ley i.r{background:#DDE3C4;border:2px dashed var(--oliva)}.ley i.v{background:var(--pizarra);border-color:var(--pizarra)}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
+table{width:100%;min-width:520px;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
 th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #E4DECD}th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--oliva)}
 .vacio{background:#fff;border-radius:18px;padding:26px;font-weight:700;color:#4A5552}
 .rein{justify-self:start;min-height:46px;padding:0 18px;border-radius:13px;border:2px solid #8A3B2A;color:#8A3B2A;background:transparent;font-weight:700}
@@ -77,7 +78,7 @@ function visitas(){var v=[];try{v=JSON.parse(localStorage.getItem('solterra.visi
   var el=d.getElementById('vis');if(!v.length){el.innerHTML='<div class="vacio">Todavía no hay visitas pedidas desde este navegador. Pedí una desde el sitio y aparece acá.</div>';return}
   var h='<div class="caja-t"><table><thead><tr><th>Nombre</th><th>Cuándo</th><th>Terreno</th><th>Pedida</th></tr></thead><tbody>';
   v.forEach(function(x){var f=new Date(x.fecha);var td=d.createElement('td');td.textContent=x.nombre;
-    h+='<tr>'+td.outerHTML+'<td>'+x.dia+', '+x.hora+'</td><td>'+(x.terreno||'Sin elegir')+'</td><td>'+f.toLocaleDateString('es-AR')+' '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+' hs</td></tr>'});
+    h+='<tr>'+td.outerHTML+'<td>'+x.dia+', '+x.hora+'</td><td>'+(x.terreno||'Sin elegir')+'</td><td>'+f.toLocaleDateString('es-AR')+' '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' hs</td></tr>'});
   el.innerHTML=h+'</tbody></table></div>'}
 d.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){d.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.getElementById('terrenos').hidden=b.dataset.t!=='terrenos';d.getElementById('terrenos').style.display=b.dataset.t==='terrenos'?'grid':'none';d.getElementById('visitas').hidden=b.dataset.t!=='visitas';visitas()})});
 d.getElementById('rein').addEventListener('click',function(){G={};try{localStorage.removeItem('solterra.estados');localStorage.removeItem('solterra.visitas')}catch(e){}pintar();visitas()});
