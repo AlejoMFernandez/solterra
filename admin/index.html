@@ -43,6 +43,7 @@ th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #E4DECD}th{font-
 .vacio{background:#fff;border-radius:18px;padding:26px;font-weight:700;color:#4A5552}
 .rein{justify-self:start;min-height:46px;padding:0 18px;border-radius:13px;border:2px solid #8A3B2A;color:#8A3B2A;background:transparent;font-weight:700}
 .caja-t{overflow-x:auto}
+@media (max-width:640px){table{min-width:0;background:none;border-radius:0}thead{display:none}tbody{display:grid;gap:12px}tr{display:grid;background:#fff;border-radius:18px;padding:14px 16px;gap:6px}td{padding:0;border:0;display:flex;gap:10px;justify-content:space-between;font-size:15px}td:first-child{font-weight:800;font-size:17px}td[data-l]::before{content:attr(data-l);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--oliva);font-weight:700;align-self:center}}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ function visitas(){var v=[];try{v=JSON.parse(localStorage.getItem('solterra.visi
   var el=d.getElementById('vis');if(!v.length){el.innerHTML='<div class="vacio">Todavía no hay visitas pedidas desde este navegador. Pedí una desde el sitio y aparece acá.</div>';return}
   var h='<div class="caja-t"><table><thead><tr><th>Nombre</th><th>Cuándo</th><th>Terreno</th><th>Pedida</th></tr></thead><tbody>';
   v.forEach(function(x){var f=new Date(x.fecha);var td=d.createElement('td');td.textContent=x.nombre;
-    h+='<tr>'+td.outerHTML+'<td>'+x.dia+', '+x.hora+'</td><td>'+(x.terreno||'Sin elegir')+'</td><td>'+f.toLocaleDateString('es-AR')+' '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' hs</td></tr>'});
+    h+='<tr>'+td.outerHTML+'<td data-l="Cuándo">'+x.dia+', '+x.hora+'</td><td data-l="Terreno">'+(x.terreno||'Sin elegir')+'</td><td data-l="Pedida">'+f.toLocaleDateString('es-AR')+' '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' hs</td></tr>'});
   el.innerHTML=h+'</tbody></table></div>'}
 d.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){d.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.getElementById('terrenos').hidden=b.dataset.t!=='terrenos';d.getElementById('terrenos').style.display=b.dataset.t==='terrenos'?'grid':'none';d.getElementById('visitas').hidden=b.dataset.t!=='visitas';visitas()})});
 d.getElementById('rein').addEventListener('click',function(){G={};try{localStorage.removeItem('solterra.estados');localStorage.removeItem('solterra.visitas')}catch(e){}pintar();visitas()});
